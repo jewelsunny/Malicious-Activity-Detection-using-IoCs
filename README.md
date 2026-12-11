@@ -102,4 +102,44 @@ IOC can be inserted using this approach, as shown in [Fig 8] below, and it will 
 
 <img width="894" height="233" alt="saveIoC" src="https://github.com/user-attachments/assets/9e054d46-7ccc-451c-8625-9487a5f350f8" />
 
-#### 3.1.2. Opening Carbanak Malware using OpenIOC
+#### 3.1.2 Opening Carbanak Malware using OpenIOC
+After downloading, the Carbanak malware file is saved to the specified folder, as shown in [Fig 10]. IOCs are.xml documents that aid security experts in gathering a variety of threat intelligence, such as properties of malicious files, traits of registry modifications, and memory artifacts. You can use the IOC editor to open it.
+
+<img width="1072" height="344" alt="CarbanakFile" src="https://github.com/user-attachments/assets/e62b0330-37a4-411f-835b-9f297902c074" />
+
+We can see the IOC components of Carbanak Malware and the Items that are added for the Yara rules to set. IOCs have been loaded and saved, as can be seen in the [Fig 11].
+
+<img width="1380" height="766" alt="Carbanakfileloaded" src="https://github.com/user-attachments/assets/2e1a39e7-3006-47ae-8114-7f4f575009d5" />
+
+### 3.2 Yara & Yara Rules
+YARA rules, short for “Yet Another Recursive Acronym”. YARA was first created by Victor Manuel Alvarez to aid malware researchers in identifying and categorizing malware samples. Since then, it has developed into a flexible tool that is used by professionals in cybersecurity all around the world. YARA rules are written in a simple syntax that makes them accessible to both beginners and experienced security professionals.
+
+YARA helps malware researchers identify and categorize samples. Using textual or binary patterns, YARA may characterize malware families. It's an effective program that can find many different types of malware, such as trojans, worms, viruses, and ransomware. YARA can be accessed via the command-line interface or from Python scripts using the Yara-python extension.
+
+#### 3.2.1 Writing Yara Rules
+A YARA rule is a programming language that identifies patterns in a malware sample by defining a number of variables. Depending on the rule, it can be used to successfully identify malware if some or all the conditions are met.
+
+The syntax of YARA rules is relatively simple and straightforward. Each rule consists of the following elements:
+- Rule name: The name of the rule, which should be descriptive of what the rule is intended to do.
+- Strings: Strings that must be present in the file for the rule to match.
+- Files: File paths that must be present in the file for the rule to match.
+- Registry keys: Registry keys that must be present in the file for the rule to match.
+- Conditions: Conditions that must be met for the rule to match.
+
+**Sample YARA Rule**
+rule silent_banker : banker
+{
+    meta:
+        description = "This is just an example"
+        threat_level = 3
+        in_the_wild = true
+
+    strings:
+        $a = {6A 40 68 00 30 00 00 6A 14 8D 91}
+        $b = {8D 4D B0 2B C1 83 C0 27 99 6A 4E 59 F7 F9}
+        $c = "UVODFRYSIHLNWPEJXQZAKCBGMT"
+
+    condition:
+        $a or $b or $c
+}
+
