@@ -5,7 +5,7 @@ In this digitalized world, cybersecurity has many threats, and maintaining a sec
 ## 1. INTRODUCTION
 Cybersecurity is about protecting the digital world from threats such as malware, hackers, and data breaches. Among the malware threats are very common and effective. However, there are a number of general principles that can be applied to protect against those threats.
 
-#### 1.1 MALICIOUS ACTIVITIES
+### 1.1 MALICIOUS ACTIVITIES
 They are programs or files that are intended to harm a server, network, or computer. Depending on their unique set of behaviors and goals, malware can be classified into different types. But all the malware carries some common features, such as:
 - Malware spreads in a system by exploiting the weakness of the system.
 - Once entered, malware would find ways to infiltrate the system's defence mechanism.
@@ -14,7 +14,7 @@ They are programs or files that are intended to harm a server, network, or compu
 - Malware tries to damage the system it is infecting.
 Our study focuses on detecting such malicious activities with the help of IOCs.
 
-#### 1.2  INDICATORS OF COMPROMISE (IoCs)
+### 1.2  INDICATORS OF COMPROMISE (IoCs)
 Indicators of compromise or IOCs are digital clues or signs that indicate that a system or a network may have been compromised by a cyber threat. IOCs give digital footprints and help identify their perpetrators' methods and identity. They are also used to study how a network could be made secure and assess the aspects of a security breach. Additionally, IOCs serve as forensic evidence of potential intrusion on a host system or network. Some examples of IOCs are as follows.
 - Unusual traffic going in and out of the network.
 - Unknown files, applications, and processes in the system
@@ -28,7 +28,7 @@ Indicators of compromise or IOCs are digital clues or signs that indicate that a
 
 In our research, we have utilized some open-source tools and sources to collect IOCs and to determine how they be used to identify malicious software.
 
-#### 1.3 TYPES OF INDICATORS OF COMPROMISE
+### 1.3 TYPES OF INDICATORS OF COMPROMISE
 #### 1.3.1. Network
 Unusual traffic patterns, connections to malicious IP addresses or domains, or other indications of questionable activity on a network are examples of network intrusions. These IOCs can be found using network monitoring tools, intrusion detection systems (IDS), and security information and event management (SIEM) systems.
 
