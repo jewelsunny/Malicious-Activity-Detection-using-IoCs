@@ -127,7 +127,7 @@ The syntax of YARA rules is relatively simple and straightforward. Each rule con
 - Conditions: Conditions that must be met for the rule to match.
 
 **Sample YARA Rule**
-rule silent_banker : banker
+rule silent_banker : banker <br/>
 {
     meta:
         description = "This is just an example"
