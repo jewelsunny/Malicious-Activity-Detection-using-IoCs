@@ -1,1 +1,105 @@
 # Detect Malicious Activities using Indicators of Compromise (IOCs)
+## ABSTRACT
+In this digitalized world, cybersecurity has many threats, and maintaining a secured network or system is very challenging. The main menace of cybersecurity is malware. Malware over the years has advanced into many forms and patterns to attack an organization or a network. Our main objective in this project is to detect the malicious activities that have attacked a system with the help of indicators of compromise. Throughout the project, scalability, efficiency, and accuracy considerations are paramount. Moreover, our project highlights the importance of generating indicators of compromise (IOC) and using them to identify malware in a network, thus improving detection capacity, safeguarding the environment, and achieving a faster response. At the end of our research, we try to better understand indicators of compromise and their functionalities. In conclusion, this project report comprehensively explores detecting malicious activity through IOCs. It contributes to the advancement of cybersecurity measures and underscores the necessity of staying ahead in the ever-changing landscape of cyber threats.
+
+## 1. INTRODUCTION
+Cybersecurity is about protecting the digital world from threats such as malware, hackers, and data breaches. Among the malware threats are very common and effective. However, there are a number of general principles that can be applied to protect against those threats.
+
+#### 1.1 MALICIOUS ACTIVITIES
+They are programs or files that are intended to harm a server, network, or computer. Depending on their unique set of behaviors and goals, malware can be classified into different types. But all the malware carries some common features, such as:
+- Malware spreads in a system by exploiting the weakness of the system.
+- Once entered, malware would find ways to infiltrate the system's defence mechanism.
+- It also finds ways to maintain its presence in the system.
+- Malware tends to gather information from the infected system, such as user data, system configuration, or network traffic.
+- Malware tries to damage the system it is infecting.
+Our study focuses on detecting such malicious activities with the help of IOCs.
+
+#### 1.2  INDICATORS OF COMPROMISE (IoCs)
+Indicators of compromise or IOCs are digital clues or signs that indicate that a system or a network may have been compromised by a cyber threat. IOCs give digital footprints and help identify their perpetrators' methods and identity. They are also used to study how a network could be made secure and assess the aspects of a security breach. Additionally, IOCs serve as forensic evidence of potential intrusion on a host system or network. Some examples of IOCs are as follows.
+- Unusual traffic going in and out of the network.
+- Unknown files, applications, and processes in the system
+- Suspicious activity in administrator or privileged accounts
+- Irregular activities such as traffic in countries an organization doesn’t do business with
+- Dubious logins, access, and other network activities that indicate probing or brute force attacks.
+- Anomalous spikes of requests and read volume in company files.
+- Network traffic that traverses in unusually used ports.
+- Tampered files, Domain Name Servers (DNS), registry configurations, and changes in system settings, including those in mobile devices.
+- Large amounts of compressed files and data are unexplainably found in locations where they shouldn’t be.
+
+In our research, we have utilized some open-source tools and sources to collect IOCs and to determine how they be used to identify malicious software.
+
+#### 1.3 TYPES OF INDICATORS OF COMPROMISE
+#### 1.3.1. Network
+Unusual traffic patterns, connections to malicious IP addresses or domains, or other indications of questionable activity on a network are examples of network intrusions. These IOCs can be found using network monitoring tools, intrusion detection systems (IDS), and security information and event management (SIEM) systems.
+
+#### 1.3.2. Host Based
+These consist of anomalous file behavior, system configuration settings alterations, and further questionable actions on a machine or system. Your company can identify host-based IOCs with endpoint detection and response (EDR), extended detection and response (XDR), and other endpoint security solutions.
+
+#### 1.3.3. File Based
+Malicious system files or malware are suggested by file-based indicators of compromise. Filenames, paths, and suspicious hashes are a few instances of file-based IOCs. The most popular methods for finding file-based IOCs are sandboxing and EDR tools.
+
+#### 1.3.4. Behavioural
+Suspicious user behavior on a system or network is indicated by behavioral indicators of compromise, such as repeated unsuccessful login attempts or odd login times. To find behavioral IOCs, leverage user monitoring technologies like user and entity behavior analytics (UEBA) solutions.
+
+## 2. MATERIALS AND METHODS
+Materials used for our study:
+- PC with internet connection
+- OpenIOC version 1.1
+- Carbanak malware
+- YarGen Tool
+
+Here, we are using the IOC editor tool, a free tool with an interface for managing and manipulating IOCs. We use OpenIOC 1.1 which is developed by FireEye.
+
+Suppose an IOC editor is used in the case of a malware attack and the need to extract the IOCs from it. To create an IOC, the below methods must be followed,
+1. From the File menu, select the new indicator.
+2. Here, we can add IOCs like date, time, size, hash, etc.
+3. This is saved in .ioc format.
+
+It is shown in the screenshot below.
+
+<img width="1212" height="848" alt="interface of OpenIoC" src="https://github.com/user-attachments/assets/5bf55f5e-c61d-400d-907d-c50099d9ab9a" />
+
+### 2.1  IOC COMPONENTS
+In an IOC, three main components are present: metadata, references, and the definition.
+
+#### 2.1.1 IOC Metadata
+IOC metadata includes details such as the IOC's author (jsmith@domain.tld), its name (Evil.exe (BACKDOOR), and a summary along with date of creation and date of modification. An example is shown in [Fig 2]
+
+<img width="854" height="273" alt="IoCmetadata" src="https://github.com/user-attachments/assets/37e10d0b-70b5-461e-8f75-4b6876f80fb8" />
+
+#### 2.1.2 References
+References can find details about an investigation or case number, comments, and details about the IOC's maturity, such as Alpha, Beta, Release, etc., within the IOC, shown in [Fig 3]. One can use this information to better understand the IOC's place in your threat intelligence library. A typical application of references is to link an IOC to a specific threat group. Removing specific references from IOCs is a frequent occurrence when sharing IOCs with outside parties. 
+
+<img width="435" height="125" alt="Reference" src="https://github.com/user-attachments/assets/8830ac21-996e-408f-a522-627571d38c43" />
+
+#### 2.1.3 Definition
+This is the information contained in the IOC, which includes the artifacts that an investigator has chosen to include in the IOC. These might be anything from a file's MD5 to a registry path or something from process memory, which is shown in [Fig 4]. Indicators are listed individually inside the definition or combined into phrases with two terms and a Boolean logic of some kind.
+
+<img width="379" height="121" alt="IoCdef" src="https://github.com/user-attachments/assets/3f3f1b4a-0721-413d-a9de-442c391a461f" />
+
+#### 2.2 OTX & IOC
+For this purpose, we use Carbanak Malware, which is downloaded from OTX (Open Threat Exchange) platform named Alien Vault (AT and T Cybersecurity) and then gather it’s IOC’s as shown in [Fig 5].
+Carbanak malware is a notorious banking trojan that emerged around 2014. Carbanak attacks are mainly operated through phishing emails or other social engineering tactics.
+
+<img width="1381" height="445" alt="OTXplatform" src="https://github.com/user-attachments/assets/280d5f6f-b1b0-4f2b-aabb-8675af3da1c6" />
+
+## 3. Tools
+### 3.1 IOC Editor
+#### 3.1.1. Creating a sample IOC using IOC editor
+IOC Editor is one of the tools we explored in this project. Using this free tool, you can manage data and manipulate IOC logical structures.
+IOCs can also be constructed manually. An IOC editor is more beneficial to you if you happen to have malware on your hands and you are required to extract IOCs from it. We have taken a sample malware; lets create its IOC:
+- Goto file — new — indicator.
+
+<img width="610" height="261" alt="creatingIoC" src="https://github.com/user-attachments/assets/2e0249bd-e3de-4114-87a2-f4e5061b7030" />
+
+We are creating an IOC of a picture of dog, by using its properties, let's include a few IOCs, such as the hash, date, and time size, as shown in [fig 7].
+
+<img width="1448" height="850" alt="addIoCproperties" src="https://github.com/user-attachments/assets/1f40fc4d-3c4c-40a3-b9f6-dcb1b3af8bbe" />
+
+IOC can be inserted using this approach, as shown in [Fig 8] below, and it will be saved in the .ioc format, as shown in [Fig 9].
+
+<img width="1212" height="848" alt="addeditemsinIoC" src="https://github.com/user-attachments/assets/a7d96e72-eab3-4d29-b5c9-d5b2250a0488" />
+
+<img width="894" height="233" alt="saveIoC" src="https://github.com/user-attachments/assets/9e054d46-7ccc-451c-8625-9487a5f350f8" />
+
+#### 3.1.2. Opening Carbanak Malware using OpenIOC
