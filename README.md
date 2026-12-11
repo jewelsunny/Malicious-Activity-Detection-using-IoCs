@@ -126,9 +126,11 @@ The syntax of YARA rules is relatively simple and straightforward. Each rule con
 - Registry keys: Registry keys that must be present in the file for the rule to match.
 - Conditions: Conditions that must be met for the rule to match.
 
-**Sample YARA Rule**
-rule silent_banker : banker <br/>
+**Sample YARA Rule** <br/>
+
+rule silent_banker : banker 
 {
+
     meta:
         description = "This is just an example"
         threat_level = 3
