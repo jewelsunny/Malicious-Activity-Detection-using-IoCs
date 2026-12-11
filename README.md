@@ -1,1 +1,1 @@
-# Malicious-Activity-Detection-using-IoCs
+# Detect Malicious Activities using Indicators of Compromise (IOCs)
