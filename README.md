@@ -158,7 +158,7 @@ YarGen can be used for a variety of purposes, including:
 - Malware research: YarGen can be used to generate YARA rules for specific malware families or techniques, which can help security researchers to better understand the malware.
 
 ## 4. RESULTS
-To do this, we simply need to run the command below, highlighted in red, and specify the malware folder, as shown in the [fig 12] below.
+To do this, we simply need to run the command in the Powershell, highlighted in red, and specify the malware folder, as shown in the [fig 12] below.
 
 <img width="1688" height="775" alt="commandspecifymalwarefolder" src="https://github.com/user-attachments/assets/4fa9bfe9-612a-4799-9622-025aec6529d7" />
 
