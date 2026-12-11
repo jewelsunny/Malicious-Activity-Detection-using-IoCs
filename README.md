@@ -129,6 +129,7 @@ The syntax of YARA rules is relatively simple and straightforward. Each rule con
 **Sample YARA Rule** <br/>
 
 rule silent_banker : banker 
+
 {
 
     meta:
@@ -145,3 +146,38 @@ rule silent_banker : banker
         $a or $b or $c
 }
 
+### 3.3 YarGen 
+Manually writing Yara rules often means writing rules that are either too specific or too vague or it can be time-consuming. For such circumstances we use YarGen. YarGen is a generator for YARA rules. It is a command-line tool that generates YARA rules from a set of inputs. It is designed to be easy to use and provides a quick way to create YARA rules. It also supports dynamic rule generation for more complex cases.
+
+YarGen works by extracting strings and opcodes from malware samples. These strings and opcodes are then compared to a database of known goodware strings and opcodes. Any strings or opcodes that are not found in the goodware database are suspicious and are added to the YARA rule.
+
+#### 3.3.1 Use Cases for YarGen
+YarGen can be used for a variety of purposes, including:
+- Rapid malware analysis: YarGen can be used to quickly generate YARA rules for new malware samples, which can help security analysts identify and classify the malware.
+- Automated malware detection: YarGen can be used to automatically generate YARA rules for a library of malware samples, which can then be used to scan for malware on a network or in a file system.
+- Malware research: YarGen can be used to generate YARA rules for specific malware families or techniques, which can help security researchers to better understand the malware.
+
+## 4. RESULTS
+To do this, we simply need to run the command below, highlighted in red, and specify the malware folder, as shown in the [fig 12] below.
+
+<img width="1688" height="775" alt="commandspecifymalwarefolder" src="https://github.com/user-attachments/assets/4fa9bfe9-612a-4799-9622-025aec6529d7" />
+
+Rules will be created automatically that contain IOC’s file. The rules will be saved in the file named yargen_rules.yar, as shown in the [fig 13] below.
+
+<img width="1209" height="530" alt="yararulesautocreated" src="https://github.com/user-attachments/assets/5f1e0afc-6bd7-40e8-a237-c2df3081cfe6" />
+
+Run the command below, highlighted in red. The Yara rule set conditions to find the malicious file in the Carbanak Malware IOC. In the [fig 14], the Yara Rule set description, we can see the IOC specified.
+
+<img width="1691" height="789" alt="concatfiles" src="https://github.com/user-attachments/assets/2dd73a60-eb14-42ab-ac85-df8bc84bdf76" />
+
+
+Now that these rules have been established, Yara identified the malicious file in the IOC, as shown in the fig[15]. The malicious file is *sig_54e7610d13432a12badec7e5*.
+
+<img width="1696" height="790" alt="malwarefound" src="https://github.com/user-attachments/assets/3bc085c1-7fc3-400c-96de-3b75c599814d" />
+
+The above screenshots show the use of YarGen and Yara rules. This allows us to pinpoint our malicious file.
+
+### 5. Conclusion
+Threat researchers and defenders can immediately utilize the obtained IOCs to swiftly identify malicious files on their networks. YarGen is a powerful and versatile tool that can be used to generate YARA rules for a wide variety of malware. Its ease of use, accuracy, efficiency, and scalability make it a valuable tool for security professionals of all levels. 
+
+Also, Yara rules can use collected IOCs to identify malicious files in the environment in conjunction with the YaraGen Tool. Yara rules can be used to detect known malware, as well as to detect new malware variants. It can also be used to identify false positives and false negatives. Finally, Yara rules can be used to enforce security policies.
